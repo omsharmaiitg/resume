@@ -1,4 +1,4 @@
-name: Consolidate scheduled resume builds once
+name: Keep actual Codeforces stats changes
 on:
   push:
     branches: [maintenance/resume-weekly-b94d1c0]
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Preserve original weekly snapshots and validate all manual changes
+      - name: Preserve real stats changes and validate all manual changes
         shell: python
         run: |
           import subprocess, collections
@@ -24,18 +24,23 @@ jobs:
           base='f6c7aa2b832c39a3d392bb669ad122a4f95491ad'
           def remote(branch):
               return git('ls-remote','origin','refs/heads/'+branch).decode().split()[0]
+          current='7770dda12d7ebcf4dbdb9009248adc2775275f54'
           def check():
-              assert remote('main')==remote('backup/resume-before-weekly-b94d1c0')==head
+              assert remote('main')==remote('backup/weekly-7770dda')==current
+              assert remote('backup/resume-before-weekly-b94d1c0')==head
+              assert not git('diff','--name-only',current,head)
           check()
           ids=git('rev-list','--reverse',base+'..'+head).decode().split()
           assert len(ids)==212 and ids[170]=='e3ece1433603479d433e10937474b5190a0a824e'
-          keep=set(["b03488e08d40bcbf3e2a4e03d3a6655dc248ddaa","e436927566acdabb7cf0891c392f4470d5af4207","d64b2268dbfe8c9497b6d279352a985a18c4d28c","870c12e988bbeaf8e39e961e1ace689809731218","9936995258c28d60cc194f147d47b0aaf0fdde9c","7a8a00221626389684a4532435519a1b4dd63a5c","1d9051f12664112977b5261a8a341dd848f910fe","68bc397f7abcde4fcabfd8581c7e825f8795507c","61b9c4b110c92fa2a2cc9109f82418004fb3907e","e4c0ebf3f9aa535dd78a9f080ee5f252e60ae841","02007b54c871432dbbd036085e16c4e494b29089","ecdce316657dcd082cf107980fb5284f2d7b910c","3c9058ed9d01b6afbac85419df65af8aa50dea78","2e338b6d1fa3c160898140bd0f1b0d6d80fe0e9a","0b9e9c5e1040826a5bb07eb929786a16caa098ad","9e48c33ab9ba7569a54218198da090f48f1779e0","7f70ae9bd30f0cf4c072bd364ffc3d0d33971efb","cb62b4a480365b39fe7729f108bd7137f54b4fbb","4f3f13ad3079cfdcdbbf5e8986e0d87daaaa8a12","e5b38c69d541654e73be8e3cb321a25bc54742a5","e99988bbe8a52b1a49327c2b3e64ff430a77daaa","e979ab0c3be7e758eefd740f9911405383af68c3","bc8d43d60aea9c74eb463d9b54e1d475e4b4e94c","e59af9bd95227c4720881847dc0852373b0e1134","532033dda9f6eb5240e8e2ca2a8141566cefed13","e3ece1433603479d433e10937474b5190a0a824e"])
+          keep=set()
           paths=collections.Counter()
           for oid in ids[:171]:
               assert git('show','-s','--format=%B',oid).strip()==b'chore: auto-update CF rating in resume [skip ci]'
               files=set(git('diff','--name-only',oid+'^',oid).decode().splitlines())
               assert files <= {'resume.pdf','cf_data.tex'}, (oid, files)
               paths.update(files)
+              if 'cf_data.tex' in files: keep.add(oid)
+          assert len(keep)==24
           print('Changed files',paths,flush=True)
           parent=base
           prev=base
@@ -48,15 +53,14 @@ jobs:
               prev=oid
               if i<171 and oid not in keep: continue
               lines[1]=b'parent '+parent.encode()
-              if i<171: msg=b'Weekly resume snapshot [skip ci]\n'
               body=b'\n'.join(lines)+b'\n\n'+msg
               parent=git('hash-object','-w','-t','commit','--stdin',data=body).decode().strip()
               assert git('cat-file','commit',parent)==body
               saved.append(lines[0].split()[1])
-          assert git('rev-list','--count',parent).strip()==b'75'
+          assert git('rev-list','--count',parent).strip()==b'73'
           assert git('log','--reverse','--format=%T',base+'..'+parent).splitlines()==saved
           assert not git('diff','--name-only',parent,head)
           check()
-          git('push','--force-with-lease=refs/heads/main:'+head,'origin',parent+':refs/heads/main')
+          git('push','--force-with-lease=refs/heads/main:'+current,'origin',parent+':refs/heads/main')
           assert remote('main')==parent
-          print('Verified weekly tip',parent)
+          print('Verified event-based tip',parent)
