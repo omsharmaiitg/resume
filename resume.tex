@@ -37,7 +37,7 @@
 \fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
-\geometry{left=1.4cm, top=0.6cm, right=1.2cm, bottom=0.6cm} % Adjust margins
+\geometry{left=1.4cm, top=0.8cm, right=1.2cm, bottom=0.6cm} % Adjust margins
 %\addtolength{\oddsidemargin}{-0.5in}
 %\addtolength{\evensidemargin}{-0.5in}
 %\addtolength{\textwidth}{1in}
@@ -106,9 +106,9 @@
 % \renewcommand{\labelitemii}{$\circ$}
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=0.8mm,parsep=0pt]}
-\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=0.8mm, rightmargin=2ex]}
-\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, topsep=1.4mm, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=0.4mm,parsep=0pt]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=0.65mm, rightmargin=1ex]}
+\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=2.3ex, rightmargin=1ex, topsep=1.2mm, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
 
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
 \newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
@@ -196,9 +196,9 @@
       {Jun. 2025}
       {\repolink{omsharmaiitg/delivery-network-intelligence}{omsharmaiitg/delivery-network-intelligence}}
       \resumeItemListStart
-        \item {Modelled Delhivery's logistics network as a directed weighted graph on 144,900 scans to identify that 5 hubs account for 30.8\% of total network excess delay; top bottleneck carries 12.5\% of network delay alone.}
-        \item {Built graph-enhanced XGBoost ETA model using node2vec hub embeddings and betweenness centrality features, achieving \textbf{MAE 28 min vs OSRM's 108 min (74\% improvement)} and 58.3\% on-target accuracy vs 4.1\%.}
-        \item {Delivered FTL vs Carting decision framework and upgrade impact analysis estimating \textbf{28\% reduction in late deliveries} and \textbf{\textasciitilde Rs. 1.5 cr/yr} in potential revenue recovery from top-3 hub upgrades.}
+        \item {Modelled 144,900 scans as a directed, weighted graph. Five hubs accounted for \textbf{30.8\% of excess delay}, including 12.5\% at one hub.}
+        \item {Used node2vec embeddings and betweenness centrality in XGBoost to cut ETA error from 108 to \textbf{28 minutes MAE} versus OSRM (\textbf{74\% lower}). On-target accuracy rose from 4.1\% to 58.3\%.}
+        \item {Compared FTL and carting options. Estimated that upgrading three hubs could reduce late deliveries by \textbf{28\%} and recover about \textbf{Rs. 1.5 crore annually}.}
     \resumeItemListEnd
 
     \resumeProject
@@ -217,17 +217,17 @@
       \item \textbf{Human Detection}\outlink: Trained a YOLO model to detect people, achieving \textbf{82.8\% mAP50}.
     \end{itemize}
 \resumeSubHeadingListEnd
-\vspace{-5mm}
+\vspace{-6mm}
 
 \section{Achievements}
-\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=1pt,parsep=0pt,topsep=5pt]
+\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=0pt,parsep=0pt,topsep=4pt]
 \item \textbf{Codeforces} : Maximum rating - \textbf{\cfrating{}} $|$ \textbf{Pupil} $|$ Solved \textbf{\cfsolved{}+} problems $|$ Handle - \href{https://codeforces.com/profile/om_sharma_}{\textit{om\_sharma\_}}
 \begin{itemize}[leftmargin=4ex,nosep,labelsep=0.6mm]
 \item \href{https://codeforces.com/contest/2240}{\textbf{Round 1105 (Div. 2)}} : Secured global rank \textbf{1,972} (29,176 registrants)
 \item \href{https://codeforces.com/contest/2294}{\textbf{Round 1139 (Div. 2)}} : Secured global rank \textbf{2,024} (16,937 registrants)
 \end{itemize}
-\item \textbf{Joint Entrance Examination Advanced} : Secured \textbf{All India Rank 6,752}\hfill\makebox[4em][l]{\textit{2025}}
-\item \textbf{Joint Entrance Examination Main} : Secured \textbf{99.17 percentile}\hfill\makebox[4em][l]{\textit{2025}}
+\item \textbf{Joint Entrance Examination Advanced} : Secured \textbf{All India Rank 6,752} among 1,80,422 candidates\hfill\makebox[4em][l]{\textit{2025}}
+\item \textbf{Joint Entrance Examination Main} : Scored \textbf{99.17 percentile} (14,75,103 unique candidates)\hfill\makebox[4em][l]{\textit{2025}}
 \end{itemize}
 \vspace{-4mm}
 
@@ -237,7 +237,7 @@
 \resumeHeadingSkillStart
   \resumeSubItem{Programming Languages}{C/C++, Python}
   \resumeSubItem{Libraries \& Tools}{NumPy\skillmark, Pandas\skillmark, Scikit-learn\skillmark, Git, React, FastAPI, \LaTeX}
-  \resumeSubItem{AI \& ML}{ML fundamentals, LLMs, embeddings, RAG\skillmark, semantic retrieval\skillmark, vector databases\skillmark, knowledge graphs\skillmark}
+  \resumeSubItem{AI \& ML}{ML basics, LLMs, embeddings, RAG\skillmark, semantic retrieval\skillmark, vector databases\skillmark, knowledge graphs\skillmark}
   \resumeSubItem{Operating Systems}{Windows, macOS, Linux\hfill{\footnotesize\textit{\skillmark{} Elementary proficiency}}}
 \resumeHeadingSkillEnd
 
