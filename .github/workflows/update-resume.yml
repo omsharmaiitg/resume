@@ -1,8 +1,6 @@
 name: Update CF Rating & Recompile Resume
 
 on:
-  schedule:
-    - cron: "0 3 * * *"   # daily 3:00 UTC (8:30 AM IST)
   workflow_dispatch: {}     # allow manual run from Actions tab
   push:
     paths:
