@@ -25,7 +25,7 @@
 \usepackage{multicol}
 \usepackage{graphicx}
 \usepackage{fontawesome5}
-\newcommand{\outlink}{\nobreak\hspace{0.32em}\raisebox{0.25ex}{\scriptsize\faIcon{external-link-alt}}}
+\newcommand{\outlink}{\nobreak\hspace{0.23em}\raisebox{0.10ex}{\small\faIcon{external-link-alt}}}
 \newcommand{\repolink}[2]{\href{https://github.com/#1}{\faIcon{github}\, #2}}
 % cfr-lm is standard on Overleaf; fall back to default font if unavailable
 \IfFileExists{cfr-lm.sty}{\usepackage{cfr-lm}}{}
@@ -106,9 +106,9 @@
 % \renewcommand{\labelitemii}{$\circ$}
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1.1mm]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=0.4mm,parsep=0pt]}
 \newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=0.8mm, rightmargin=2ex]}
-\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
+\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, topsep=1.4mm, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
 
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
 \newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
@@ -149,11 +149,12 @@
 \parbox{2.35cm}{%
  \includegraphics[width=2cm,clip]{iitg_logo.png}
  }\parbox{\dimexpr\linewidth-2.8cm\relax}{
-\begin{tabularx}{\linewidth}{L >{\small}r}
-  \textbf{\LARGE \name} & \href{tel:+91\phone}{\faIcon{phone-alt}\enspace +91-\phone}\\
-  {Roll No.: \roll} & \href{mailto:\emaila}{\faIcon{envelope}\enspace\emaila} \\
-  \course &  \href{mailto:\emailb}{\faIcon{envelope}\enspace\emailb}\\
-  {Indian Institute of Technology, Guwahati} & \repolink{\github}{\github}\quad\href{https://www.linkedin.com/in/\linkedin/}{\faIcon{linkedin-in}\, \linkedin}
+\begin{tabularx}{\linewidth}{L r}
+  \textbf{\LARGE \name} & \href{tel:+91\phone}{+91-\phone}\\
+  Roll No. \roll & \href{mailto:\emailb}{\emailb}\\
+  B.Tech. in Mechanical Engineering & \href{mailto:\emaila}{\emaila}\\
+  Indian Institute of Technology Guwahati & \repolink{\github}{github.com/\github}\\
+  & \href{https://www.linkedin.com/in/\linkedin/}{\faIcon{linkedin-in}\, linkedin.com/in/\linkedin}
 \end{tabularx}
 }
 
@@ -180,9 +181,9 @@
 
     \resumeProject
       {GradeOps: AI-Powered Human-in-the-Loop Exam Grading Platform}
-      {Coding Club, IIT Guwahati $\cdot$ Python, FastAPI, React, LangGraph, Gemini, Nemotron, PostgreSQL}
+      {Coding Club, IIT Guwahati}
       {Mar. 2025 - Present}
-      {\repolink{exharmonic/gradeops}{GradeOps}}
+      {\repolink{exharmonic/gradeops}{github.com/exharmonic/gradeops}}
       \resumeItemListStart
         \item {Developed a \textbf{human-in-the-loop grading platform} using NVIDIA Nemotron for handwritten OCR and Google Gemini for rubric-based scoring, with instructor review before grade release.}
         \item {Engineered a \textbf{LangGraph state machine} with SQLite checkpointing for persistent review workflows; built a FastAPI backend with PostgreSQL and role-based authentication.}
@@ -191,9 +192,9 @@
 
     \resumeProject
       {Delhivery Network Intelligence: Graph-Based Logistics Optimization}
-      {Consulting \& Analytics Club, IIT Guwahati $\cdot$ Python, XGBoost, NetworkX, node2vec, Pandas, Streamlit}
+      {Consulting \& Analytics Club, IIT Guwahati}
       {Jun. 2025}
-      {\repolink{omsharmaiitg/delivery-network-intelligence}{Delhivery}}
+      {\repolink{omsharmaiitg/delivery-network-intelligence}{github.com/omsharmaiitg/delivery-network-intelligence}}
       \resumeItemListStart
         \item {Modelled Delhivery's logistics network as a directed weighted graph on 144,900 scans to identify that 5 hubs account for 30.8\% of total network excess delay; top bottleneck carries 12.5\% of network delay alone.}
         \item {Built graph-enhanced XGBoost ETA model using node2vec hub embeddings and betweenness centrality features, achieving \textbf{MAE 28 min vs OSRM's 108 min (74\% improvement)} and 58.3\% on-target accuracy vs 4.1\%.}
@@ -202,31 +203,31 @@
 
     \resumeProject
       {Autonomous Bidding Agent for Used-Car Auctions}
-      {Coding Club Recruitment, IIT Guwahati $\cdot$ Python, XGBoost, Pandas, Scikit-learn}
+      {Coding Club Recruitment, IIT Guwahati}
       {Apr. 2025}
-      {\repolink{omsharmaiitg/autonomous-auction-agent}{Auction Agent}}
+      {\repolink{omsharmaiitg/autonomous-auction-agent}{github.com/omsharmaiitg/autonomous-auction-agent}}
       \resumeItemListStart
         \item {Trained XGBoost regressor (log-target transform, engineered features: age, usage intensity, condition ratio) on historical US auction data; tuned via RandomizedSearchCV achieving \textbf{Val RMSE \$1,620 -- 14.3\% improvement} over baseline.}
         \item {Designed sigmoid-proportional bidding strategy with bankroll-adaptive ceiling and hard cap at 95\% of predicted value, limiting bids relative to estimated vehicle value; deployed as a live auction simulation agent.}
     \resumeItemListEnd
 
     \item \textbf{Other Projects}
-    \resumeItemListStart
-      \item {\href{https://github.com/omsharmaiitg/fixit}{\textbf{FixIt}\outlink}: Contributed to the implementation of a Gemini-powered civic reporting platform with multimodal triage, community verification and Google Cloud deployment.}
-      \item {\textbf{Human Detection}: Trained a YOLO-based object detection model for human detection, achieving \textbf{mAP50 of 82.8\%}.}
-    \resumeItemListEnd
-
-
-\resumeSubHeadingListEnd
-\vspace{-5.5mm}
-
-\section{Achievements}
-\vspace{-0.2mm}
-\resumeSubHeadingListStart
-\item {\textbf{Codeforces}: Max rating \textbf{\cfrating{} (Pupil)}, \textbf{\cfsolved{}+ problems solved} in C++; \href{https://codeforces.com/profile/om_sharma_}{om\_sharma\_\outlink}.}
-\item {\small Global ranks (Div. 2): \href{https://codeforces.com/contest/2240}{Round 1105\outlink}: \textbf{1,972} (29,176 registrants); \href{https://codeforces.com/contest/2294}{Round 1139\outlink}: \textbf{2,024} (16,937 registrants).}
+    \begin{itemize}[leftmargin=1.6ex,labelsep=0.7mm,nosep]
+      \item \href{https://github.com/omsharmaiitg/fixit}{\textbf{FixIt}\outlink}: Helped implement Gemini-based civic issue triage and community verification on Google Cloud.
+      \item \textbf{Human Detection}\outlink: Trained a YOLO model to detect people, achieving \textbf{82.8\% mAP50}.
+    \end{itemize}
 \resumeSubHeadingListEnd
 \vspace{-5mm}
+
+\section{Achievements}
+\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=0pt]
+\item \textbf{Codeforces} : Maximum rating - \textbf{\cfrating{}} $|$ \textbf{Pupil} $|$ Solved \textbf{\cfsolved{}+} problems $|$ Handle - \href{https://codeforces.com/profile/om_sharma_}{\textit{om\_sharma\_}}
+\begin{itemize}[leftmargin=4ex,nosep,labelsep=0.6mm]
+\item \href{https://codeforces.com/contest/2240}{\textbf{Round 1105 (Div. 2)}} : Secured global rank \textbf{1,972} (29,176 registrants)
+\item \href{https://codeforces.com/contest/2294}{\textbf{Round 1139 (Div. 2)}} : Secured global rank \textbf{2,024} (16,937 registrants)
+\end{itemize}
+\end{itemize}
+\vspace{-3mm}
 
 %-----------TECHNICAL SKILLS-----------------
 \section{Technical Skills}
@@ -239,7 +240,7 @@
 \resumeHeadingSkillEnd
 
 %-----------KEY COURSES TAKEN-----------------
-\section{Relevant Coursework}
+\section{Key Courses Taken}
 \resumeHeadingSkillStart
 
 \resumeSubItem{Computer Science}{Programming and Data Structures}
