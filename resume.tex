@@ -181,9 +181,9 @@
       {Mar. 2025 - Present}
       {\href{https://github.com/exharmonic/gradeops}{Github}}
       \resumeItemListStart
-        \item {Built a platform that \textbf{OCRs handwritten exam scripts via NVIDIA Nemotron}, scores each answer against instructor rubrics using \textbf{Google Gemini}, and routes every result through a \textbf{human review queue} before grades are released.}
-        \item {Engineered a \textbf{LangGraph state machine} orchestrating the two-stage AI pipeline with \textbf{SQLite checkpointing} so pending reviews survive server restarts; backend served via \textbf{FastAPI on PostgreSQL} with role-based cookie auth.}
-        \item {Developed the \textbf{React frontend from scratch} -- Instructor and TA dashboards, keyboard-friendly review queue, and a premium animated landing page with \textbf{Three.js} visuals.}
+        \item {Developed a \textbf{human-in-the-loop grading platform} using NVIDIA Nemotron for handwritten OCR and Google Gemini for rubric-based scoring, with instructor review before grade release.}
+        \item {Engineered a \textbf{LangGraph state machine} with SQLite checkpointing for persistent review workflows; built a FastAPI backend with PostgreSQL and role-based authentication.}
+        \item {Developed the \textbf{React frontend} from scratch, including instructor/TA dashboards, keyboard-friendly review queues and Three.js landing-page animations.}
     \resumeItemListEnd
 
     \resumeProject
@@ -194,7 +194,7 @@
       \resumeItemListStart
         \item {Modelled Delhivery's logistics network as a directed weighted graph on 144,900 scans to identify that 5 hubs account for 30.8\% of total network excess delay; top bottleneck carries 12.5\% of network delay alone.}
         \item {Built graph-enhanced XGBoost ETA model using node2vec hub embeddings and betweenness centrality features, achieving \textbf{MAE 28 min vs OSRM's 108 min (74\% improvement)} and 58.3\% on-target accuracy vs 4.1\%.}
-        \item {Delivered FTL vs Carting decision framework and upgrade impact analysis estimating \textbf{28\% reduction in late deliveries} and \textbf{\textasciitilde Rs. 1.5 cr/yr} recovered revenue from top-3 hub upgrades.}
+        \item {Delivered FTL vs Carting decision framework and upgrade impact analysis estimating \textbf{28\% reduction in late deliveries} and \textbf{\textasciitilde Rs. 1.5 cr/yr} in potential revenue recovery from top-3 hub upgrades.}
     \resumeItemListEnd
 
     \resumeProject
@@ -204,25 +204,49 @@
       {\href{https://github.com/omsharmaiitg/autonomous-auction-agent}{Github}}
       \resumeItemListStart
         \item {Trained XGBoost regressor (log-target transform, engineered features: age, usage intensity, condition ratio) on historical US auction data; tuned via RandomizedSearchCV achieving \textbf{Val RMSE \$1,620 -- 14.3\% improvement} over baseline.}
-        \item {Designed sigmoid-proportional bidding strategy with bankroll-adaptive ceiling and hard cap at 95\% of predicted value, structurally guaranteeing profit on every win; deployed as a live auction simulation agent.}
+        \item {Designed sigmoid-proportional bidding strategy with bankroll-adaptive ceiling and hard cap at 95\% of predicted value, limiting bids relative to estimated vehicle value; deployed as a live auction simulation agent.}
+    \resumeItemListEnd
+
+    \item \textbf{Other Projects}
+    \resumeItemListStart
+      \item {\href{https://github.com/omsharmaiitg/fixit}{\textbf{FixIt}}: Contributed to the implementation of a Gemini-powered civic reporting platform with multimodal triage, community verification and Google Cloud deployment.}
+      \item {\textbf{Human Detection}: Trained a YOLO-based object detection model for human detection, achieving \textbf{mAP50 of 82.8\%}.}
     \resumeItemListEnd
 
 
 \resumeSubHeadingListEnd
 \vspace{-5.5mm}
 
+\section{Achievements}
+\vspace{-0.2mm}
+\resumeSubHeadingListStart
+\item {\textbf{Codeforces}: Max rating \textbf{\cfrating{}}, \textbf{\cfsolved{}+ problems solved} in C++; \href{https://codeforces.com/profile/om_sharma_}{Handle: om\_sharma\_}.}
+\resumeSubHeadingListEnd
+\vspace{-4mm}
+
 %-----------TECHNICAL SKILLS-----------------
 \section{Technical Skills}
-
 \resumeHeadingSkillStart
   \resumeSubItem{Programming Languages}
     {C/C++, Python}
-  \resumeSubItem{Libraries \& Tools}
-    {XGBoost, Scikit-learn, Pandas, NumPy, NetworkX, node2vec, Streamlit, Git, \LaTeX}
-  \resumeSubItem{Key Concepts}
-    {Machine Learning, Graph Analytics, Time Series Forecasting}
+  \resumeSubItem{AI/ML \& Data}
+    {XGBoost, Scikit-learn, Pandas, NumPy, NetworkX, node2vec, LangGraph, Gemini, Nemotron, YOLO}
+  \resumeSubItem{Development \& Databases}
+    {FastAPI, React, PostgreSQL, SQLite, Streamlit}
+  \resumeSubItem{Tools}
+    {Git, Google Cloud, \LaTeX}
+\resumeHeadingSkillEnd
+
+%-----------KEY COURSES TAKEN-----------------
+\section{Relevant Coursework}
+\resumeHeadingSkillStart
+
+\resumeSubItem{Computer Science}{Programming and Data Structures}
+\resumeSubItem{Mathematics}{Linear Algebra, Single and Multivariable Calculus, Engineering Mathematics (ODE/PDE), Real Analysis, Complex Analysis}
+\resumeSubItem{Online Coursework}{Machine Learning Specialization (Andrew Ng)}
 
 \resumeHeadingSkillEnd
+
 
 %-----------EXTRA-CURRICULAR ACTIVITIES-----------------
 \section{Extra-Curricular Activities}
@@ -246,21 +270,6 @@
 \resumeSubHeadingListEnd
 \vspace{-4mm}
 
-%-----------KEY COURSES TAKEN-----------------
-\section{Relevant Coursework}
-\resumeHeadingSkillStart
-
-\item {Programming and Data Structures, Machine Learning Specialization (Andrew Ng), Linear Algebra, Single and Multivariable Calculus, Engineering Mathematics (ODE/PDE), Real Analysis, Complex Analysis}
-
-\resumeHeadingSkillEnd
-
-\section{Achievements}
-\vspace{-0.2mm}
-\resumeSubHeadingListStart
-\resumePOR{Codeforces}
-    {Max Rating \cfrating{} (Handle - om\_sharma\_), \cfsolved{}+ problems solved \\ Greedy, Math, BS \& DP}
-    {2025-Present}
-\resumeSubHeadingListEnd
 \hspace*{-5mm}\rule{1.035\textwidth}{0.1mm}
 
 %-------------------------------------------
