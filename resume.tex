@@ -106,7 +106,7 @@
 % \renewcommand{\labelitemii}{$\circ$}
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=0.4mm,parsep=0pt]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1.1mm,itemsep=0.8mm,parsep=0pt]}
 \newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=0.8mm, rightmargin=2ex]}
 \newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, topsep=1.4mm, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
 
@@ -183,7 +183,7 @@
       {GradeOps: AI-Powered Human-in-the-Loop Exam Grading Platform}
       {Coding Club, IIT Guwahati}
       {Mar. 2025 - Present}
-      {\repolink{exharmonic/gradeops}{github.com/exharmonic/gradeops}}
+      {\repolink{exharmonic/gradeops}{exharmonic/gradeops}}
       \resumeItemListStart
         \item {Developed a \textbf{human-in-the-loop grading platform} using NVIDIA Nemotron for handwritten OCR and Google Gemini for rubric-based scoring, with instructor review before grade release.}
         \item {Engineered a \textbf{LangGraph state machine} with SQLite checkpointing for persistent review workflows; built a FastAPI backend with PostgreSQL and role-based authentication.}
@@ -194,7 +194,7 @@
       {Delhivery Network Intelligence: Graph-Based Logistics Optimization}
       {Consulting \& Analytics Club, IIT Guwahati}
       {Jun. 2025}
-      {\repolink{omsharmaiitg/delivery-network-intelligence}{github.com/omsharmaiitg/delivery-network-intelligence}}
+      {\repolink{omsharmaiitg/delivery-network-intelligence}{omsharmaiitg/delivery-network-intelligence}}
       \resumeItemListStart
         \item {Modelled Delhivery's logistics network as a directed weighted graph on 144,900 scans to identify that 5 hubs account for 30.8\% of total network excess delay; top bottleneck carries 12.5\% of network delay alone.}
         \item {Built graph-enhanced XGBoost ETA model using node2vec hub embeddings and betweenness centrality features, achieving \textbf{MAE 28 min vs OSRM's 108 min (74\% improvement)} and 58.3\% on-target accuracy vs 4.1\%.}
@@ -205,14 +205,14 @@
       {Autonomous Bidding Agent for Used-Car Auctions}
       {Coding Club Recruitment, IIT Guwahati}
       {Apr. 2025}
-      {\repolink{omsharmaiitg/autonomous-auction-agent}{github.com/omsharmaiitg/autonomous-auction-agent}}
+      {\repolink{omsharmaiitg/autonomous-auction-agent}{omsharmaiitg/autonomous-auction-agent}}
       \resumeItemListStart
         \item {Trained XGBoost regressor (log-target transform, engineered features: age, usage intensity, condition ratio) on historical US auction data; tuned via RandomizedSearchCV achieving \textbf{Val RMSE \$1,620 -- 14.3\% improvement} over baseline.}
         \item {Designed sigmoid-proportional bidding strategy with bankroll-adaptive ceiling and hard cap at 95\% of predicted value, limiting bids relative to estimated vehicle value; deployed as a live auction simulation agent.}
     \resumeItemListEnd
 
     \item \textbf{Other Projects}
-    \begin{itemize}[leftmargin=1.6ex,labelsep=0.7mm,nosep]
+    \begin{itemize}[leftmargin=3ex,labelsep=0.95mm,nosep]
       \item \href{https://github.com/omsharmaiitg/fixit}{\textbf{FixIt}\outlink}: Helped implement Gemini-based civic issue triage and community verification on Google Cloud.
       \item \textbf{Human Detection}\outlink: Trained a YOLO model to detect people, achieving \textbf{82.8\% mAP50}.
     \end{itemize}
