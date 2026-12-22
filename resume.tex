@@ -24,6 +24,9 @@
 \usepackage{fancyhdr}
 \usepackage{multicol}
 \usepackage{graphicx}
+\usepackage{fontawesome5}
+\newcommand{\outlink}{\nobreak\hspace{0.32em}\raisebox{0.25ex}{\scriptsize\faIcon{external-link-alt}}}
+\newcommand{\repolink}[2]{\href{https://github.com/#1}{\faIcon{github}\, #2}}
 % cfr-lm is standard on Overleaf; fall back to default font if unavailable
 \IfFileExists{cfr-lm.sty}{\usepackage{cfr-lm}}{}
 \usepackage[T1]{fontenc}
@@ -75,7 +78,7 @@
 \newcommand{\resumePOR}[3]{
 \vspace{0.5mm}\item
     \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-        \textbf{#1},\hspace{0.3mm}#2 & \textit{\small{#3}} 
+        \textbf{#1},\enspace#2 & \textit{\small{#3}} 
     \end{tabular*}
     \vspace{-2mm}
 }
@@ -103,7 +106,7 @@
 % \renewcommand{\labelitemii}{$\circ$}
 \renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=0mm]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=1.1mm]}
 \newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=0.8mm, rightmargin=2ex]}
 \newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
 
@@ -146,11 +149,11 @@
 \parbox{2.35cm}{%
  \includegraphics[width=2cm,clip]{iitg_logo.png}
  }\parbox{\dimexpr\linewidth-2.8cm\relax}{
-\begin{tabularx}{\linewidth}{L r}
-  \textbf{\LARGE \name} & +91-\phone\\
-  {Roll No.: \roll} & \href{mailto:\emaila}{\emaila} \\
-  \course &  \href{mailto:\emailb}{\emailb}\\
-  {Indian Institute Of Technology, Guwahati} & \href{https://github.com/\github}{Github} $|$ \href{https://www.linkedin.com/in/\linkedin/}{linkedin.com/in/\linkedin}
+\begin{tabularx}{\linewidth}{L >{\small}r}
+  \textbf{\LARGE \name} & \href{tel:+91\phone}{\faIcon{phone-alt}\enspace +91-\phone}\\
+  {Roll No.: \roll} & \href{mailto:\emaila}{\faIcon{envelope}\enspace\emaila} \\
+  \course &  \href{mailto:\emailb}{\faIcon{envelope}\enspace\emailb}\\
+  {Indian Institute of Technology, Guwahati} & \repolink{\github}{\github}\quad\href{https://www.linkedin.com/in/\linkedin/}{\faIcon{linkedin-in}\, \linkedin}
 \end{tabularx}
 }
 
@@ -179,7 +182,7 @@
       {GradeOps: AI-Powered Human-in-the-Loop Exam Grading Platform}
       {Coding Club, IIT Guwahati $\cdot$ Python, FastAPI, React, LangGraph, Gemini, Nemotron, PostgreSQL}
       {Mar. 2025 - Present}
-      {\href{https://github.com/exharmonic/gradeops}{Github}}
+      {\repolink{exharmonic/gradeops}{GradeOps}}
       \resumeItemListStart
         \item {Developed a \textbf{human-in-the-loop grading platform} using NVIDIA Nemotron for handwritten OCR and Google Gemini for rubric-based scoring, with instructor review before grade release.}
         \item {Engineered a \textbf{LangGraph state machine} with SQLite checkpointing for persistent review workflows; built a FastAPI backend with PostgreSQL and role-based authentication.}
@@ -190,7 +193,7 @@
       {Delhivery Network Intelligence: Graph-Based Logistics Optimization}
       {Consulting \& Analytics Club, IIT Guwahati $\cdot$ Python, XGBoost, NetworkX, node2vec, Pandas, Streamlit}
       {Jun. 2025}
-      {\href{https://github.com/omsharmaiitg/delivery-network-intelligence}{Github}}
+      {\repolink{omsharmaiitg/delivery-network-intelligence}{Delhivery}}
       \resumeItemListStart
         \item {Modelled Delhivery's logistics network as a directed weighted graph on 144,900 scans to identify that 5 hubs account for 30.8\% of total network excess delay; top bottleneck carries 12.5\% of network delay alone.}
         \item {Built graph-enhanced XGBoost ETA model using node2vec hub embeddings and betweenness centrality features, achieving \textbf{MAE 28 min vs OSRM's 108 min (74\% improvement)} and 58.3\% on-target accuracy vs 4.1\%.}
@@ -201,7 +204,7 @@
       {Autonomous Bidding Agent for Used-Car Auctions}
       {Coding Club Recruitment, IIT Guwahati $\cdot$ Python, XGBoost, Pandas, Scikit-learn}
       {Apr. 2025}
-      {\href{https://github.com/omsharmaiitg/autonomous-auction-agent}{Github}}
+      {\repolink{omsharmaiitg/autonomous-auction-agent}{Auction Agent}}
       \resumeItemListStart
         \item {Trained XGBoost regressor (log-target transform, engineered features: age, usage intensity, condition ratio) on historical US auction data; tuned via RandomizedSearchCV achieving \textbf{Val RMSE \$1,620 -- 14.3\% improvement} over baseline.}
         \item {Designed sigmoid-proportional bidding strategy with bankroll-adaptive ceiling and hard cap at 95\% of predicted value, limiting bids relative to estimated vehicle value; deployed as a live auction simulation agent.}
@@ -209,7 +212,7 @@
 
     \item \textbf{Other Projects}
     \resumeItemListStart
-      \item {\href{https://github.com/omsharmaiitg/fixit}{\textbf{FixIt}}: Contributed to the implementation of a Gemini-powered civic reporting platform with multimodal triage, community verification and Google Cloud deployment.}
+      \item {\href{https://github.com/omsharmaiitg/fixit}{\textbf{FixIt}\outlink}: Contributed to the implementation of a Gemini-powered civic reporting platform with multimodal triage, community verification and Google Cloud deployment.}
       \item {\textbf{Human Detection}: Trained a YOLO-based object detection model for human detection, achieving \textbf{mAP50 of 82.8\%}.}
     \resumeItemListEnd
 
@@ -220,8 +223,8 @@
 \section{Achievements}
 \vspace{-0.2mm}
 \resumeSubHeadingListStart
-\item {\textbf{Codeforces}: Max rating \textbf{\cfrating{} (Pupil)}, \textbf{\cfsolved{}+ problems solved} in C++; \href{https://codeforces.com/profile/om_sharma_}{Handle: om\_sharma\_}.}
-\item {\small Global ranks (Div. 2): \href{https://codeforces.com/contest/2240}{Round 1105}: \textbf{1,972} (29,176 registrants); \href{https://codeforces.com/contest/2294}{Round 1139}: \textbf{2,024} (16,937 registrants).}
+\item {\textbf{Codeforces}: Max rating \textbf{\cfrating{} (Pupil)}, \textbf{\cfsolved{}+ problems solved} in C++; \href{https://codeforces.com/profile/om_sharma_}{om\_sharma\_\outlink}.}
+\item {\small Global ranks (Div. 2): \href{https://codeforces.com/contest/2240}{Round 1105\outlink}: \textbf{1,972} (29,176 registrants); \href{https://codeforces.com/contest/2294}{Round 1139\outlink}: \textbf{2,024} (16,937 registrants).}
 \resumeSubHeadingListEnd
 \vspace{-5mm}
 
