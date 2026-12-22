@@ -207,7 +207,7 @@
       {Apr. 2026 (1 month)}
       {\repolink{omsharmaiitg/autonomous-auction-agent}{omsharmaiitg/autonomous-auction-agent}}
       \resumeItemListStart
-        \item {Trained XGBoost regressor (log-target transform, engineered features: age, usage intensity, condition ratio) on historical US auction data; tuned via RandomizedSearchCV achieving \textbf{Val RMSE \$1,620 -- 14.3\% improvement} over baseline.}
+        \item {Tuned an XGBoost regressor on US auction data with RandomizedSearchCV. Using a log target, age, usage intensity and condition ratio reduced validation RMSE by \textbf{14.3\% to \$1,620} versus baseline.}
         \item {Designed sigmoid-proportional bidding strategy with bankroll-adaptive ceiling and hard cap at 95\% of predicted value, limiting bids relative to estimated vehicle value; deployed as a live auction simulation agent.}
     \resumeItemListEnd
 
@@ -256,9 +256,12 @@
 \section{Extra-Curricular Activities}
 \vspace{-0.4mm}
 \resumeSubHeadingListStart
-\resumePOR{Deputy Coordinator}
-    {Coding Club, IIT Guwahati (Machine Learning Module)}
-    {Jun. 2026 - Present}
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{Deputy Coordinator},\enspace Coding Club, IIT Guwahati (Machine Learning Module) & \textit{\small Jun. 2026 - Present}\\
+        \multicolumn{2}{l}{\hspace{1em}-- Co-authored \href{https://codingclub.in/blog/unsupervised-learning-techniques}{\textbf{Unsupervised Learning Techniques}\outlink}, a visual guide to clustering and anomaly detection.}
+    \end{tabular*}
+    \vspace{-2mm}
 \resumePOR{Senior Executive}
     {Entrepreneurship Cell (E-Cell), IIT Guwahati}
     {Oct. 2025 - Present}
